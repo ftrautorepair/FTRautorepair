@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FTR Auto Repair – Oil Change & Auto Service</title>
+  <meta name="description" content="FTR Auto Repair offers quick, professional oil changes and auto repair services. Book your appointment online and pay securely.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon">🔧</div>
+        <div class="logo-text"><span>FTR</span> Auto Repair</div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#why-us">Why Us</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta" id="navCta">
+        <a href="/appointment" class="btn btn-primary">Book Appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Fast · Reliable · Affordable</div>
+      <h1>Your Car Deserves <span>Expert Care</span></h1>
+      <p>Professional oil changes and auto repair services you can trust. Book online in minutes — no waiting on hold.</p>
+      <div class="hero-actions">
+        <a href="/appointment" class="btn btn-primary btn-lg">Schedule Oil Change</a>
+        <a href="/#services" class="btn btn-outline btn-lg" style="color:#fff; border-color:rgba(255,255,255,0.5);">View Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Oil Change Services</h2>
+        <p>Choose the right oil change for your vehicle and budget.</p>
+      </div>
+      <div class="services-grid" id="servicesGrid">
+        <!-- Populated by JS -->
+        <div class="service-card">
+          <div class="service-icon">🛢️</div>
+          <h3>Conventional</h3>
+          <div class="price">$39.99</div>
+          <p>Standard mineral oil – ideal for everyday vehicles with normal usage.</p>
+          <a href="/appointment?service=conventional" class="btn btn-outline mt-2" style="display:block;">Book Now</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚙️</div>
+          <h3>Synthetic Blend</h3>
+          <div class="price">$54.99</div>
+          <p>Best of both worlds — improved performance at a reasonable price.</p>
+          <a href="/appointment?service=synthetic-blend" class="btn btn-outline mt-2" style="display:block;">Book Now</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏎️</div>
+          <h3>Full Synthetic</h3>
+          <div class="price">$79.99</div>
+          <p>Maximum engine protection for high-performance and newer vehicles.</p>
+          <a href="/appointment?service=full-synthetic" class="btn btn-outline mt-2" style="display:block;">Book Now</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🚗</div>
+          <h3>High-Mileage</h3>
+          <div class="price">$69.99</div>
+          <p>Specially formulated for vehicles with 75,000+ miles to reduce leaks and wear.</p>
+          <a href="/appointment?service=high-mileage" class="btn btn-outline mt-2" style="display:block;">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY US ===== -->
+  <section class="section" id="why-us">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Choose FTR Auto Repair?</h2>
+        <p>We're committed to quality, speed, and transparency.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">⚡</div>
+          <h3>Quick Service</h3>
+          <p>Most oil changes completed in 30 minutes or less while you wait.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🌐</div>
+          <h3>Online Booking</h3>
+          <p>Schedule your appointment 24/7 from any device — no phone call needed.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💳</div>
+          <h3>Secure Online Payment</h3>
+          <p>Pay ahead of time with our secure Stripe-powered payment system.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔎</div>
+          <h3>Multi-Point Inspection</h3>
+          <p>Every oil change includes a complimentary 20-point vehicle inspection.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">👨‍🔧</div>
+          <h3>Certified Technicians</h3>
+          <p>ASE-certified mechanics with decades of combined experience.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💰</div>
+          <h3>Upfront Pricing</h3>
+          <p>No hidden fees. The price you see is the price you pay.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Ready to Book Your Oil Change?</h2>
+      <p>Takes less than 2 minutes. Pick a time that works for you.</p>
+      <a href="/appointment" class="btn btn-accent btn-lg">Book Appointment Online</a>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="contact-bar">
+    <div class="contact-bar-inner">
+      <div class="contact-item"><span class="icon">📍</span> 123 Repair Lane, Auto City, TX 75001</div>
+      <div class="contact-item"><span class="icon">📞</span> <a href="tel:+15551234567" style="color:inherit;">(555) 123-4567</a></div>
+      <div class="contact-item"><span class="icon">🕐</span> Mon–Fri 8am–5pm · Sat 8am–2pm</div>
+      <div class="contact-item"><span class="icon">✉️</span> <a href="mailto:info@ftrautorepair.com" style="color:inherit;">info@ftrautorepair.com</a></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">🔧</div>
+            <div class="logo-text"><span>FTR</span> Auto Repair</div>
+          </div>
+          <p>Professional auto repair and oil change services you can count on. Serving our community since 2010.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="/appointment?service=conventional">Conventional Oil Change</a></li>
+            <li><a href="/appointment?service=synthetic-blend">Synthetic Blend</a></li>
+            <li><a href="/appointment?service=full-synthetic">Full Synthetic</a></li>
+            <li><a href="/appointment?service=high-mileage">High-Mileage</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/appointment">Book Appointment</a></li>
+            <li><a href="/payment">Pay Online</a></li>
+            <li><a href="/#why-us">Why Choose Us</a></li>
+            <li><a href="/#contact">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 FTR Auto Repair. All rights reserved. Payments secured by <strong>Stripe</strong>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    const cta = document.getElementById('navCta');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      cta.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>

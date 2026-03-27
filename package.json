@@ -1,0 +1,32 @@
+{
+  "name": "ftrautorepair",
+  "version": "1.0.0",
+  "description": "<!-- **ftrautorepair/FTRautorepair** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftrautorepair/FTRautorepair.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ftrautorepair/FTRautorepair/issues"
+  },
+  "homepage": "https://github.com/ftrautorepair/FTRautorepair#readme",
+  "dependencies": {
+    "better-sqlite3": "^12.8.0",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.1",
+    "express-validator": "^7.3.1",
+    "helmet": "^8.1.0",
+    "stripe": "^21.0.1"
+  }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay Online – FTR Auto Repair</title>
+  <meta name="description" content="Securely pay for your FTR Auto Repair appointment online.">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon">🔧</div>
+        <div class="logo-text"><span>FTR</span> Auto Repair</div>
+      </a>
+      <div class="nav-cta">
+        <a href="/appointment" class="btn btn-primary">Book Appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <h1>Pay Online</h1>
+    <p>Securely pay for your upcoming appointment.</p>
+  </section>
+
+  <!-- PAYMENT SECTION -->
+  <section class="form-section">
+    <div class="container">
+
+      <div id="paymentAlert" class="alert d-none" role="alert"></div>
+
+      <!-- Lookup form -->
+      <div class="payment-card" id="lookupCard">
+        <h2 style="margin-bottom:1.5rem;">Find Your Appointment</h2>
+        <div class="form-group">
+          <label for="confNumber">Confirmation Number <span class="required">*</span></label>
+          <input type="text" id="confNumber" class="form-control" placeholder="FTR-XXXXXXXX" maxlength="12">
+          <div class="invalid-feedback" id="conf-error"></div>
+        </div>
+        <button class="btn btn-primary btn-full" id="lookupBtn">Look Up Appointment</button>
+      </div>
+
+      <!-- Payment form (hidden until appointment found) -->
+      <div class="payment-card d-none" id="paymentCard">
+        <h2 style="margin-bottom:1.5rem;">Complete Payment</h2>
+
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          <table class="summary-table" id="paymentSummaryTable">
+            <tbody></tbody>
+          </table>
+          <div style="margin-top:1rem; font-size:1.2rem; font-weight:700; color:var(--primary);">
+            Total: <span id="paymentTotal">$0.00</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="payment-element">Card Details <span class="required">*</span></label>
+          <div id="payment-element"></div>
+          <div id="card-errors" role="alert"></div>
+        </div>
+
+        <button class="btn btn-primary btn-full btn-lg" id="payBtn">
+          <span class="spinner d-none" id="paySpinner"></span>
+          Pay Now
+        </button>
+        <div class="payment-secure">🔒 Secured by Stripe – Your card info is never stored on our servers.</div>
+
+        <!-- Demo mode notice -->
+        <div class="alert alert-info mt-2 d-none" id="demoNotice">
+          <strong>Demo Mode:</strong> Stripe keys are not configured. Click Pay Now to simulate a successful payment.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 FTR Auto Repair. Payments secured by <strong>Stripe</strong>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/payment.js"></script>
+</body>
+</html>

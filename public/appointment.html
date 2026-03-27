@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment – FTR Auto Repair</title>
+  <meta name="description" content="Schedule your oil change appointment online at FTR Auto Repair.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon">🔧</div>
+        <div class="logo-text"><span>FTR</span> Auto Repair</div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#why-us">Why Us</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta" id="navCta">
+        <a href="/appointment" class="btn btn-primary">Book Appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <h1>Book Your Appointment</h1>
+    <p>Fill in the details below — it only takes a minute.</p>
+  </section>
+
+  <!-- FORM -->
+  <section class="form-section">
+    <div class="container">
+
+      <div id="formAlert" class="alert d-none" role="alert"></div>
+
+      <div class="form-card">
+        <!-- Progress steps -->
+        <div class="form-steps" role="tablist" aria-label="Booking steps">
+          <div class="step active" id="step-tab-1" role="tab">1. Your Info</div>
+          <div class="step" id="step-tab-2" role="tab">2. Vehicle</div>
+          <div class="step" id="step-tab-3" role="tab">3. Service &amp; Time</div>
+          <div class="step" id="step-tab-4" role="tab">4. Review</div>
+        </div>
+
+        <form id="appointmentForm" novalidate>
+
+          <!-- STEP 1: Personal Info -->
+          <div class="step-panel active" id="panel-1" role="tabpanel">
+            <h3 class="mb-2">Your Contact Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" class="form-control" autocomplete="name" required>
+                <div class="invalid-feedback" id="name-error"></div>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" class="form-control" autocomplete="tel" required>
+                <div class="invalid-feedback" id="phone-error"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+              <div class="invalid-feedback" id="email-error"></div>
+            </div>
+            <div class="form-nav">
+              <span></span>
+              <button type="button" class="btn btn-primary" id="next1">Next: Vehicle Info →</button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Vehicle -->
+          <div class="step-panel" id="panel-2" role="tabpanel">
+            <h3 class="mb-2">Your Vehicle</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="vehicle_year">Year <span class="required">*</span></label>
+                <select id="vehicle_year" name="vehicle_year" class="form-control" required></select>
+                <div class="invalid-feedback" id="year-error"></div>
+              </div>
+              <div class="form-group">
+                <label for="vehicle_make">Make <span class="required">*</span></label>
+                <input type="text" id="vehicle_make" name="vehicle_make" class="form-control" placeholder="e.g. Toyota" required>
+                <div class="invalid-feedback" id="make-error"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="vehicle_model">Model <span class="required">*</span></label>
+              <input type="text" id="vehicle_model" name="vehicle_model" class="form-control" placeholder="e.g. Camry" required>
+              <div class="invalid-feedback" id="model-error"></div>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-outline" id="back2">← Back</button>
+              <button type="button" class="btn btn-primary" id="next2">Next: Service &amp; Time →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Service & Time -->
+          <div class="step-panel" id="panel-3" role="tabpanel">
+            <h3 class="mb-2">Select Service</h3>
+            <div class="service-select-grid" id="serviceOptions">
+              <!-- Populated by JS -->
+            </div>
+            <div class="invalid-feedback d-none" id="service-error" style="display:block;"></div>
+
+            <h3 class="mt-3 mb-2">Select Date</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="appointment_date">Preferred Date <span class="required">*</span></label>
+                <input type="date" id="appointment_date" name="appointment_date" class="form-control" required>
+                <div class="invalid-feedback" id="date-error"></div>
+              </div>
+            </div>
+
+            <h3 class="mt-2 mb-2">Select Time</h3>
+            <div id="timeSlotsContainer">
+              <p class="text-muted" id="timeSlotHint">Please select a date to see available times.</p>
+              <div class="time-grid d-none" id="timeGrid"></div>
+              <div class="invalid-feedback d-none" id="time-error"></div>
+            </div>
+
+            <div class="form-group mt-3">
+              <label for="notes">Additional Notes</label>
+              <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Any special requests or concerns about your vehicle?" maxlength="500"></textarea>
+            </div>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn-outline" id="back3">← Back</button>
+              <button type="button" class="btn btn-primary" id="next3">Review Booking →</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: Review & Submit -->
+          <div class="step-panel" id="panel-4" role="tabpanel">
+            <h3 class="mb-2">Review Your Booking</h3>
+            <table class="summary-table">
+              <tbody id="summaryBody"></tbody>
+            </table>
+            <div class="form-nav mt-3">
+              <button type="button" class="btn btn-outline" id="back4">← Edit</button>
+              <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                Confirm Appointment
+              </button>
+            </div>
+            <div class="alert alert-info mt-3" id="payLaterInfo">
+              <strong>💳 Pay now or later:</strong> After booking you'll have the option to pay online via secure credit card, or pay at the shop.
+            </div>
+          </div>
+
+        </form>
+      </div><!-- /form-card -->
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 FTR Auto Repair. Payments secured by <strong>Stripe</strong>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/appointment.js"></script>
+  <script>
+    // Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    const cta = document.getElementById('navCta');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      cta.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>
