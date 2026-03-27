@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Confirmed – FTR Auto Repair</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon">🔧</div>
+        <div class="logo-text"><span>FTR</span> Auto Repair</div>
+      </a>
+      <div class="nav-cta">
+        <a href="/" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="form-section">
+    <div class="container">
+
+      <div class="confirmation-card" id="confirmationCard">
+        <div class="confirmation-icon">✅</div>
+        <h1>Appointment Booked!</h1>
+        <p class="text-muted">Your confirmation number is:</p>
+        <div class="conf-number" id="confirmationNumber">—</div>
+
+        <p class="text-muted mb-2">Please save this number — you'll need it to pay online or look up your appointment.</p>
+
+        <ul class="detail-list" id="detailList"></ul>
+
+        <div id="paymentStatusBanner" class="alert alert-info mt-2 d-none"></div>
+
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.5rem;">
+          <a href="#" class="btn btn-primary" id="payNowBtn">💳 Pay Online Now</a>
+          <a href="/" class="btn btn-outline">Return Home</a>
+        </div>
+
+        <p class="text-muted mt-2" style="font-size:0.85rem;">
+          You can also pay at the shop when you arrive.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 FTR Auto Repair. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SERVICE_LABELS = {
+      'conventional':   'Conventional Oil Change',
+      'synthetic-blend':'Synthetic Blend Oil Change',
+      'full-synthetic': 'Full Synthetic Oil Change',
+      'high-mileage':   'High-Mileage Oil Change',
+    };
+
+    function formatDate(d) {
+      const [y, m, day] = d.split('-');
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return `${months[parseInt(m,10)-1]} ${parseInt(day,10)}, ${y}`;
+    }
+    function formatTime(t) {
+      const [h, min] = t.split(':').map(Number);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 || 12;
+      return `${h12}:${String(min).padStart(2,'0')} ${ampm}`;
+    }
+    function formatMoney(cents) {
+      return '$' + (cents / 100).toFixed(2);
+    }
+
+    // Load appointment from sessionStorage (set by appointment.js)
+    const appt = JSON.parse(sessionStorage.getItem('ftr_appointment') || 'null');
+    if (appt) {
+      document.getElementById('confirmationNumber').textContent = appt.confirmation_number;
+      document.getElementById('payNowBtn').href = '/payment?conf=' + appt.confirmation_number;
+
+      const rows = [
+        ['Name', appt.name],
+        ['Vehicle', `${appt.vehicle_year} ${appt.vehicle_make} ${appt.vehicle_model}`],
+        ['Service', SERVICE_LABELS[appt.service_type] || appt.service_type],
+        ['Date', formatDate(appt.appointment_date)],
+        ['Time', formatTime(appt.appointment_time)],
+        ['Amount Due', formatMoney(appt.amount_cents)],
+        ['Payment', appt.payment_status === 'paid' ? '✅ Paid' : '⏳ Pending'],
+      ];
+
+      const list = document.getElementById('detailList');
+      rows.forEach(([label, val]) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${label}</span><span>${val}</span>`;
+        list.appendChild(li);
+      });
+
+      if (appt.payment_status !== 'paid') {
+        const banner = document.getElementById('paymentStatusBanner');
+        banner.textContent = '💳 Your payment is pending. Click "Pay Online Now" to complete payment before your visit.';
+        banner.classList.remove('d-none');
+      }
+    } else {
+      document.getElementById('confirmationCard').innerHTML = `
+        <div class="confirmation-icon">⚠️</div>
+        <h1>No Appointment Found</h1>
+        <p class="text-muted">We couldn't find your appointment details. Please make sure you completed the booking process.</p>
+        <a href="/appointment" class="btn btn-primary mt-3">Book an Appointment</a>
+      `;
+    }
+  </script>
+</body>
+</html>
